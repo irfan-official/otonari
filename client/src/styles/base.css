@@ -1,0 +1,105 @@
+/* Otonari: responsive mobile-first CSS with full-bleed desktop navigation,
+   Heroicons SVG styling, Elder Mode scaling, and single-page A4 poster print. */
+
+:root {
+  --accent: #1f4b6e; /* Japanese indigo (藍色) */
+  --accent-hover: #173a56;
+  --accent-soft: #e6eff6;
+  --danger: #b3261e;
+  --danger-soft: #fdecec;
+  --success: #1f6b3b;
+  --success-soft: #e8f5ec;
+  --warn: #9a5b00;
+  --warn-soft: #fef3dc;
+  --stamp-border: #d4a017;
+  --stamp-bg: #fff9e6;
+  --quiet: #ede8df;
+  --bg: #f6f2ea; /* warm washi off-white */
+  --surface: #ffffff;
+  --text: #232629;
+  --muted: #66635d;
+  --border: #e4ddd1;
+  --border-hover: #cbc2b4;
+  --radius: 14px;
+  --radius-lg: 18px;
+  --tap: 44px; /* elder mode raises this to 64px */
+  --container-max: 1024px;
+  --shadow-sm: 0 1px 2px rgba(25, 35, 48, 0.05);
+  --shadow-md: 0 6px 20px rgba(25, 35, 48, 0.08);
+  --shadow-lg: 0 14px 36px rgba(25, 35, 48, 0.15);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'],
+html.dark,
+body.dark {
+  --accent: #4893d8;
+  --accent-hover: #62a7eb;
+  --accent-soft: rgba(72, 147, 216, 0.18);
+  --danger: #e6605a;
+  --danger-soft: rgba(230, 96, 90, 0.18);
+  --success: #3ab872;
+  --success-soft: rgba(58, 184, 114, 0.18);
+  --warn: #df9828;
+  --warn-soft: rgba(223, 152, 40, 0.18);
+  --stamp-border: #df9828;
+  --stamp-bg: #2a2216;
+  --quiet: #1f2732;
+  --bg: #12161c;
+  --surface: #19212b;
+  --text: #ecf0f6;
+  --muted: #95a3b5;
+  --border: #293444;
+  --border-hover: #3d4d62;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --accent: #4893d8;
+    --accent-hover: #62a7eb;
+    --accent-soft: rgba(72, 147, 216, 0.18);
+    --danger: #e6605a;
+    --danger-soft: rgba(230, 96, 90, 0.18);
+    --success: #3ab872;
+    --success-soft: rgba(58, 184, 114, 0.18);
+    --warn: #df9828;
+    --warn-soft: rgba(223, 152, 40, 0.18);
+    --stamp-border: #df9828;
+    --stamp-bg: #2a2216;
+    --quiet: #1f2732;
+    --bg: #12161c;
+    --surface: #19212b;
+    --text: #ecf0f6;
+    --muted: #95a3b5;
+    --border: #293444;
+    --border-hover: #3d4d62;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.65);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Meiryo,
+    "Noto Sans JP", "Nirmala UI", "Noto Sans Bengali", sans-serif;
+  /* Natural readable base size; elder mode scales this cleanly to 22px. */
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}

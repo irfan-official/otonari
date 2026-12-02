@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Local settings (commit server/.env.example instead)
+.env
+docker.env
+
+# Uploaded photos (the folder itself stays, thanks to .gitkeep)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Client build output (npm run build)
+client/dist/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
